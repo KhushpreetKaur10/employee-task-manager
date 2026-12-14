@@ -1,0 +1,152 @@
+<div class="task-page">
+
+  <div class="page-header">
+    <div>
+      <h1>Tasks</h1>
+      <p class="subtitle">Manage and track your team's tasks</p>
+    </div>
+
+    <a
+      routerLink="/tasks/add"
+      class="add-button"
+    >
+      + Add Task
+    </a>
+  </div>
+
+  <div class="filters">
+
+    <input
+      type="text"
+      placeholder="Search tasks..."
+      [(ngModel)]="searchText"
+      (input)="applyFilters()"
+      class="search-input"
+    />
+
+    <select
+      [(ngModel)]="selectedEmployee"
+      (change)="applyFilters()"
+      class="filter-select"
+    >
+      <option value="">All Employees</option>
+
+      @for (task of tasks; track task.id) {
+        <option [value]="task.assignedTo">
+          {{ task.assignedTo }}
+        </option>
+      }
+    </select>
+
+    <select
+      [(ngModel)]="selectedStatus"
+      (change)="applyFilters()"
+      class="filter-select"
+    >
+      <option value="">All Status</option>
+      <option value="Pending">Pending</option>
+      <option value="Completed">Completed</option>
+    </select>
+
+    <button
+      class="clear-button"
+      (click)="clearFilters()"
+    >
+      Clear
+    </button>
+
+  </div>
+
+  @if (isLoading) {
+    <div class="loading-message">
+      Loading tasks...
+    </div>
+  }
+
+  @if (errorMessage) {
+    <div class="error-message">
+      {{ errorMessage }}
+
+      <button
+        class="retry-button"
+        (click)="loadTasks()"
+      >
+        Retry
+      </button>
+    </div>
+  }
+
+  @if (!isLoading && !errorMessage && filteredTasks.length === 0) {
+  <div class="empty-message">
+    <h3>No tasks found</h3>
+    <p>
+      Try changing your search or filters.
+    </p>
+  </div>
+}
+
+  <div class="task-list">
+
+    @for (task of filteredTasks; track task.id) {
+
+      <div class="task-card">
+
+        <div class="task-card-header">
+          <h2>{{ task.title }}</h2>
+
+          <span
+            class="status"
+            [class.completed]="task.status === 'Completed'"
+            [class.pending]="task.status === 'Pending'"
+          >
+            {{ task.status }}
+          </span>
+        </div>
+
+        <p class="description">
+          {{ task.description }}
+        </p>
+
+        <div class="task-details">
+
+          <div>
+            <span class="detail-label">Assigned To</span>
+            <span class="detail-value">
+              {{ task.assignedTo }}
+            </span>
+          </div>
+
+          <div>
+            <span class="detail-label">Task ID</span>
+            <span class="detail-value">
+              #{{ task.id }}
+            </span>
+          </div>
+
+        </div>
+
+        <div class="task-actions">
+
+          <a
+            [routerLink]="['/tasks/edit', task.id]"
+            class="edit-button"
+          >
+            Edit
+          </a>
+
+          <button
+            class="delete-button"
+            (click)="deleteTask(task.id)"
+          >
+            Delete
+          </button>
+
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
+</div>

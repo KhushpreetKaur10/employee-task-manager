@@ -1,0 +1,106 @@
+<div class="task-form-page">
+
+  <div class="form-header">
+    <h1>{{ isEditMode ? 'Edit Task' : 'Add Task' }}</h1>
+
+<p>
+  {{ isEditMode
+    ? 'Update the task details'
+    : 'Create a new task for your team'
+  }}
+</p>
+  </div>
+
+  <form [formGroup]="taskForm" (ngSubmit)="onSubmit()">
+
+    <div class="form-group">
+      <label for="title">Task Title</label>
+
+      <input
+        id="title"
+        type="text"
+        formControlName="title"
+        placeholder="Enter task title"
+      />
+
+      @if (
+        taskForm.get('title')?.invalid &&
+        taskForm.get('title')?.touched
+      ) {
+        <small>Task title is required.</small>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description</label>
+
+      <textarea
+        id="description"
+        formControlName="description"
+        placeholder="Enter task description"
+        rows="4"
+      ></textarea>
+
+      @if (
+        taskForm.get('description')?.invalid &&
+        taskForm.get('description')?.touched
+      ) {
+        <small>Description is required.</small>
+      }
+    </div>
+
+    <div class="form-group">
+  <label for="assignedTo">Assigned To</label>
+
+  <select
+    id="assignedTo"
+    formControlName="assignedTo"
+  >
+    <option value="">Select an employee</option>
+
+    @for (employee of employees; track employee.id) {
+      <option [value]="employee.name">
+        {{ employee.name }}
+      </option>
+    }
+  </select>
+
+  @if (
+    taskForm.get('assignedTo')?.invalid &&
+    taskForm.get('assignedTo')?.touched
+  ) {
+    <small>Employee selection is required.</small>
+  }
+</div>
+
+    <div class="form-group">
+      <label for="status">Status</label>
+
+      <select id="status" formControlName="status">
+        <option value="Pending">Pending</option>
+        <option value="Completed">Completed</option>
+      </select>
+    </div>
+
+    <div class="form-actions">
+
+      <button
+        type="button"
+        class="cancel-button"
+        routerLink="/tasks"
+      >
+        Cancel
+      </button>
+
+      <button
+  type="submit"
+  class="submit-button"
+>
+  {{ isEditMode ? 'Update Task' : 'Add Task' }}
+</button>
+
+    </div>
+
+  </form>
+
+</div>

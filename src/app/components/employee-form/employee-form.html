@@ -1,0 +1,127 @@
+<div class="form-page">
+  <h1>{{ isEditMode ? 'Edit Employee' : 'Add Employee' }}</h1>
+  <p class="subtitle">Enter the employee details below</p>
+
+  <form [formGroup]="employeeForm" (ngSubmit)="onSubmit()">
+
+    <div class="form-group">
+      <label for="name">Name</label>
+
+      <input
+        id="name"
+        type="text"
+        formControlName="name"
+        placeholder="Enter employee name"
+      />
+
+      @if (
+        employeeForm.controls.name.touched &&
+        employeeForm.controls.name.invalid
+      ) {
+        <small class="error">
+          Name is required.
+        </small>
+      }
+    </div>
+
+
+    <div class="form-group">
+      <label for="email">Email</label>
+
+      <input
+        id="email"
+        type="email"
+        formControlName="email"
+        placeholder="Enter email address"
+      />
+
+      @if (
+        employeeForm.controls.email.touched &&
+        employeeForm.controls.email.invalid
+      ) {
+        <small class="error">
+          Enter a valid email address.
+        </small>
+      }
+
+      @if (duplicateEmailError) {
+        <small class="error">
+          {{ duplicateEmailError }}
+        </small>
+      }
+    </div>
+
+
+    <div class="form-group">
+      <label for="phone">Phone</label>
+
+      <input
+        id="phone"
+        type="text"
+        formControlName="phone"
+        placeholder="Enter 10-digit phone number"
+      />
+
+      @if (
+        employeeForm.controls.phone.touched &&
+        employeeForm.controls.phone.invalid
+      ) {
+        <small class="error">
+          Enter a valid 10-digit phone number.
+        </small>
+      }
+    </div>
+
+
+    <div class="form-group">
+      <label for="department">Department</label>
+
+      <select
+        id="department"
+        formControlName="department"
+      >
+        <option value="">Select department</option>
+        <option value="Engineering">Engineering</option>
+        <option value="Design">Design</option>
+        <option value="HR">HR</option>
+        <option value="Marketing">Marketing</option>
+      </select>
+
+      @if (
+        employeeForm.controls.department.touched &&
+        employeeForm.controls.department.invalid
+      ) {
+        <small class="error">
+          Please select a department.
+        </small>
+      }
+    </div>
+
+
+    <div class="form-group">
+      <label for="role">Role</label>
+
+      <input
+        id="role"
+        type="text"
+        formControlName="role"
+        placeholder="Enter employee role"
+      />
+
+      @if (
+        employeeForm.controls.role.touched &&
+        employeeForm.controls.role.invalid
+      ) {
+        <small class="error">
+          Role is required.
+        </small>
+      }
+    </div>
+
+
+    <button type="submit">
+      {{ isEditMode ? 'Update Employee' : 'Add Employee' }}
+    </button>
+
+  </form>
+</div>

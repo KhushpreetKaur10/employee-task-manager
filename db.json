@@ -1,0 +1,46 @@
+{
+  "employees": [
+    {
+      "id": "2",
+      "name": "Priya Reddy",
+      "email": "priya.reddy@example.com",
+      "phone": "9876543211",
+      "department": "Design",
+      "role": "UI/UX Designer",
+      "status": "Active"
+    },
+    {
+      "id": "3",
+      "name": "Arjun Kumar",
+      "email": "arjun.kumar@example.com",
+      "phone": "9876543212",
+      "department": "Engineering",
+      "role": "Backend Developer",
+      "status": "Inactive"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "1",
+      "title": "Design Employee Login Page",
+      "description": "Create the UI for the login page",
+      "assignedTo": "Priya Reddy",
+      "status": "Completed"
+    },
+    {
+      "id": "2",
+      "title": "Implement Employee API",
+      "description": "Create API integration for employees",
+      "assignedTo": "Arjun Kumar",
+      "status": "Completed"
+    },
+    {
+      "id": "3",
+      "title": "Test Dashboard",
+      "description": "Test dashboard functionality",
+      "assignedTo": "Priya Reddy",
+      "status": "Pending"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

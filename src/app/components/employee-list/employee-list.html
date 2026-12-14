@@ -1,0 +1,120 @@
+<div class="employee-page">
+
+  <div class="page-header">
+    <div>
+      <h1>Employees</h1>
+      <p class="subtitle">Manage your employees</p>
+    </div>
+
+    <a routerLink="/employees/add" class="add-button">
+      + Add Employee
+    </a>
+  </div>
+
+  <!-- Search and Filter -->
+
+  <div class="filters">
+
+    <input
+      type="text"
+      placeholder="Search by name or email"
+      [(ngModel)]="searchText"
+      (input)="applyFilters()"
+      class="search-input"
+    />
+
+    <select
+      [(ngModel)]="selectedDepartment"
+      (change)="applyFilters()"
+      class="department-filter"
+    >
+      <option value="">All Departments</option>
+      <option value="Engineering">Engineering</option>
+      <option value="Design">Design</option>
+      <option value="Marketing">Marketing</option>
+      <option value="HR">HR</option>
+    </select>
+
+    <button
+      class="clear-button"
+      (click)="clearFilters()"
+    >
+      Clear
+    </button>
+
+  </div>
+
+  <!-- Employee Cards -->
+   @if (isLoading) {
+  <div class="loading-message">
+    Loading employees...
+  </div>
+}
+
+@if (errorMessage) {
+  <div class="error-message">
+    {{ errorMessage }}
+
+    <button
+      class="retry-button"
+      (click)="loadEmployees()"
+    >
+      Retry
+    </button>
+  </div>
+}
+@if (!isLoading && !errorMessage && filteredEmployees.length === 0) {
+  <div class="empty-message">
+    <h3>No employees found</h3>
+    <p>
+      Try changing your search or department filter.
+    </p>
+  </div>
+}
+
+  <div class="employee-list">
+
+  @for (employee of filteredEmployees; track employee.id) {
+
+    <div class="employee-card" >
+
+        <div class="employee-info">
+
+          <h2>{{ employee.name }}</h2>
+
+          <p>{{ employee.role }}</p>
+          <p>{{ employee.department }}</p>
+          <p>{{ employee.email }}</p>
+          <p>{{ employee.phone }}</p>
+
+          <span
+            class="status"
+            [class.active]="employee.status === 'Active'"
+            [class.inactive]="employee.status === 'Inactive'"
+          >
+            {{ employee.status }}
+          </span>
+
+          <a
+            [routerLink]="['/employees/edit', employee.id]"
+            class="edit-button"
+          >
+            Edit
+          </a>
+
+          <button
+            class="delete-button"
+            (click)="deleteEmployee(employee.id)"
+          >
+            Delete
+          </button>
+
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
+</div>
